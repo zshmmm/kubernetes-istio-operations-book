@@ -1,0 +1,430 @@
+# 每分钟采样；0～60 分钟正常，61～90 分钟半数写请求耗时 2.4 秒，91 分钟起恢复。
+# 所有 SLI 延迟桶、count、sum 和零值 5xx 序列均保留。
+rule_files:
+- apiserver-rules.yaml
+evaluation_interval: 1m
+group_eval_order:
+- kube-apiserver-availability.rules
+- kube-apiserver-burnrate.rules
+- kube-apiserver-slos
+tests:
+- name: 正常写入、持续慢写、恢复；所有请求均为 200
+  interval: 1m
+  input_series:
+  - series: apiserver_request_total{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",code="200"}
+    values: 0+200x150
+  - series: apiserver_request_total{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",code="500"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_count{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_sum{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods"}
+    values: 0+40x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="0.05"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="0.1"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="0.2"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="0.4"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="0.6"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="0.8"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="1"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="1.25"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="1.5"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="2"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="3"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="4"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="5"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="6"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="8"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="10"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="15"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="20"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="30"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="45"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="60"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="GET",scope="resource",subresource="",resource="pods",le="+Inf"}
+    values: 0+200x150
+  - series: apiserver_request_total{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",code="200"}
+    values: 0+200x150
+  - series: apiserver_request_total{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",code="500"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_count{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_sum{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods"}
+    values: 0+40x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="0.05"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="0.1"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="0.2"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="0.4"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="0.6"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="0.8"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="1"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="1.25"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="1.5"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="2"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="3"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="4"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="5"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="6"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="8"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="10"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="15"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="20"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="30"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="45"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="60"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="namespace",subresource="",resource="pods",le="+Inf"}
+    values: 0+200x150
+  - series: apiserver_request_total{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",code="200"}
+    values: 0+200x150
+  - series: apiserver_request_total{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",code="500"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_count{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_sum{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods"}
+    values: 0+40x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="0.05"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="0.1"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="0.2"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="0.4"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="0.6"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="0.8"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="1"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="1.25"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="1.5"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="2"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="3"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="4"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="5"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="6"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="8"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="10"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="15"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="20"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="30"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="45"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="60"}
+    values: 0+200x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="LIST",scope="cluster",subresource="",resource="pods",le="+Inf"}
+    values: 0+200x150
+  - series: apiserver_request_total{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",code="200"}
+    values: 0+600x150
+  - series: apiserver_request_total{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",code="500"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_count{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_sum{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods"}
+    values: 0+120x60 7980+780x29 30720+120x59
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="0.05"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="0.1"}
+    values: '0x150'
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="0.2"}
+    values: 0+600x60 36300+300x29 45600+600x59
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="0.4"}
+    values: 0+600x60 36300+300x29 45600+600x59
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="0.6"}
+    values: 0+600x60 36300+300x29 45600+600x59
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="0.8"}
+    values: 0+600x60 36300+300x29 45600+600x59
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="1"}
+    values: 0+600x60 36300+300x29 45600+600x59
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="1.25"}
+    values: 0+600x60 36300+300x29 45600+600x59
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="1.5"}
+    values: 0+600x60 36300+300x29 45600+600x59
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="2"}
+    values: 0+600x60 36300+300x29 45600+600x59
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="3"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="4"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="5"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="6"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="8"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="10"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="15"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="20"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="30"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="45"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="60"}
+    values: 0+600x150
+  - series: apiserver_request_sli_duration_seconds_bucket{job="kube-apiserver",cluster="lab",verb="PATCH",scope="resource",subresource="",resource="pods",le="+Inf"}
+    values: 0+600x150
+  alert_rule_test:
+  - eval_time: 60m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 61m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 62m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 63m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 64m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 65m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 66m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 67m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 68m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 69m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 70m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 71m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 72m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 73m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 74m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 75m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 76m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 77m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 78m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 79m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - &id001
+      exp_labels:
+        cluster: lab
+        long: 1h
+        severity: critical
+        short: 5m
+      exp_annotations:
+        description: The Kube API server is burning too much error budget.
+        summary: The Kube API server is burning too much error budget.
+  - eval_time: 80m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 81m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 82m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 83m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 84m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 85m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 86m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 87m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 88m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 89m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 90m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 91m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 92m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts:
+    - *id001
+  - eval_time: 93m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 94m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 95m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 96m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 97m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 98m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  - eval_time: 99m
+    alertname: KubeAPIErrorBudgetBurn
+    exp_alerts: []
+  promql_expr_test:
+  - eval_time: 60m
+    expr: sum by (cluster) (apiserver_request:availability30d{verb="all"})
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 1
+  - eval_time: 90m
+    expr: sum by (cluster) (apiserver_request:availability30d{verb="read"})
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 1
+  - eval_time: 150m
+    expr: sum by (cluster) (apiserver_request:availability30d{verb="read"})
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 1
+  - eval_time: 90m
+    expr: sum by (cluster) (apiserver_request:availability30d{verb="write"}) < bool 1
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 1
+  - eval_time: 90m
+    expr: sum by (cluster) (apiserver_request:availability30d{verb="all"}) < bool 1
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 1
+  - eval_time: 150m
+    expr: sum by (cluster) (apiserver_request:availability30d{verb="write"}) < bool 1
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 1
+  - eval_time: 150m
+    expr: sum by (cluster) (apiserver_request:availability30d{verb="all"}) < bool 1
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 1
+  - eval_time: 90m
+    expr: sum by (cluster) (rate(apiserver_request_total{code=~"5.."}[5m]))
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 0
+  - eval_time: 90m
+    expr: sum by (cluster) (apiserver_request:burnrate5m{verb="write"})
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 0.5
+  - eval_time: 90m
+    expr: sum by (cluster) (apiserver_request:burnrate5m{verb="read"})
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 0
+  - eval_time: 94m
+    expr: sum by (cluster) (apiserver_request:burnrate5m)
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 0
+  - eval_time: 77m
+    expr: sum by (cluster) (ALERTS{alertname="KubeAPIErrorBudgetBurn",alertstate="pending"})
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 1
+  - eval_time: 78m
+    expr: sum by (cluster) (ALERTS{alertname="KubeAPIErrorBudgetBurn",alertstate="pending"})
+    exp_samples:
+    - labels: '{cluster="lab"}'
+      value: 1
