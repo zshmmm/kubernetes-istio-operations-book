@@ -124,7 +124,7 @@ kubectl get events -A --field-selector=reason=FailedScheduling --sort-by=.lastTi
 
 ## 1.5　实战：复盘一次没有 5xx 的告警
 
-配套目录 [examples/ch01](../../examples/ch01/) 提供两份完整文件：`apiserver-rules.yaml` 包含 30 天可用性记录、1 小时与 5 分钟消耗率以及最快档告警；`apiserver-test.yaml` 保存原始计数器和断言。实验只需要 promtool，不访问集群，不向线上注入故障。
+仓库中的 `examples/ch01/` 目录提供两份完整文件：`apiserver-rules.yaml` 包含 30 天可用性记录、1 小时与 5 分钟消耗率以及最快档告警；`apiserver-test.yaml` 保存原始计数器和断言。实验只需要 promtool，不访问集群，不向线上注入故障。
 
 输入每分钟一个样本。读取包括单资源、命名空间列表和集群列表，每类每分钟 200 次；PATCH 每分钟 600 次。所有请求返回 200，500 计数器始终为零。延迟直方图保留 Kubernetes v1.30 的全部 SLI 桶及 `+Inf`、count、sum，避免缺失序列被误认成零。
 

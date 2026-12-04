@@ -16,16 +16,3 @@ site:
           content:
             directory: ./book
             language: zh
-    - type: section
-      key: section-examples
-      title: 实战示例
-      path: examples
-      children:
-        - type: space
-          key: space-ch01-examples
-          title: 第 1 章示例
-          path: ch01
-          default: true
-          content:
-            directory: ./examples/ch01
-            language: zh
