@@ -1,0 +1,31 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: Kubernetes 与 Istio 服务网格运维实战
+  structure:
+    - type: section
+      key: section-book
+      title: 书稿
+      path: book
+      default: true
+      children:
+        - type: space
+          key: space-book
+          title: 书稿
+          path: manuscript
+          default: true
+          content:
+            directory: ./book
+            language: zh
+    - type: section
+      key: section-examples
+      title: 实战示例
+      path: examples
+      children:
+        - type: space
+          key: space-ch01-examples
+          title: 第 1 章示例
+          path: ch01
+          default: true
+          content:
+            directory: ./examples/ch01
+            language: zh
