@@ -11,6 +11,6 @@
 - 生产级代码标准：所有 YAML 必须完整可运行，包含 `resources (requests/limits)`、健康检查探针及必要中文注释。**严禁使用 `# 此处省略...` 等注释偷懒！**
 
 ## 3. 目录与文件组织规范（Docs-as-Code）
-- `book/outline.md`：全书大纲。
+- `outline.md`：全书大纲，仅供写作规划，不进入 GitBook 书籍。
 - `book/chapters/chXX-名称.md`：各章节正文（每章字数 3500-5000 字）。
 - `examples/chXX/`：对应章节的可独立运行的完整 YAML 配置与排障脚本，正文中引用的配置必须与该目录下的文件保持 100% 一致。
